@@ -1,0 +1,1 @@
+export default function HomePage(){ return <main className="hero"><div><p className="eyebrow">LearnWithMe</p><h1>Little steps.<br/><em>Big confidence.</em></h1><p className="lead">Learn letters, sounds and stories with Wendy and Bob.</p><button className="primary" onClick={()=>location.assign('/register')}>Start Learning</button></div></main> }
