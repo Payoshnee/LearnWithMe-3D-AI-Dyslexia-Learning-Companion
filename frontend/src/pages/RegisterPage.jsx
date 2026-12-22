@@ -1,5 +1,5 @@
 import { useState } from 'react'
-const API = import.meta.env.VITE_API_BASE_URL || 'https://dyslexialearn-api.onrender.com'
+const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 export default function RegisterPage() {
  const [form,setForm]=useState({name:'',email:'',password:''});const [error,setError]=useState('')
  const register=async event=>{event.preventDefault();setError('');try{const response=await fetch(`${API}/api/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});const data=await response.json();if(!response.ok)throw Error(data.detail||'Registration failed.');localStorage.setItem('learnwithme_token',data.token);location.assign('/choose')}catch(e){setError(e.message)}}

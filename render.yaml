@@ -15,7 +15,7 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: FRONTEND_ALLOWED_ORIGINS
-        value: https://learnwithme-eta.vercel.app
+        value: https://dyslexia-learn-8aoq.vercel.app
       - key: OLLAMA_BASE_URL
         value: https://payoshneejoshi-dyslexialearn.hf.space
       - key: OLLAMA_API_KEY

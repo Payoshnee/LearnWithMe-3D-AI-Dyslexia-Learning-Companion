@@ -3,7 +3,7 @@ import { BookOpen, Gamepad2, Heart, Home, Mic, Settings, Sparkles, Volume2 } fro
 import Character from './components/Character'
 import { games, lessons } from './data/activities'
 
-const API = import.meta.env.VITE_API_BASE_URL || 'https://dyslexialearn-api.onrender.com'
+const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 const say = text => { if (window.speechSynthesis) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)) } }
 const path = () => location.pathname.slice(1) || 'home'
 const go = page => { history.pushState({}, '', page === 'home' ? '/' : `/${page}`); dispatchEvent(new PopStateEvent('popstate')) }

@@ -3,7 +3,7 @@ import { BookOpen, Gamepad2, Heart, Home, Mic, Settings, Sparkles, Volume2, X } 
 import Character from './components/Character'
 import { games, lessons } from './data/activities'
 
-const API = import.meta.env.VITE_API_BASE_URL || 'https://dyslexialearn-api.onrender.com'
+const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 const say = (text) => { if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)) } }
 const cards = [['Learn letters & sounds','Small steps with Wendy.'],['Reading practice','Words and short sentences.'],['Phonics games','Play, repeat, and grow.'],['Speak with confidence','Try your voice or type instead.'],['Gentle AI chat','Encouragement whenever you need it.'],['Celebrate progress','See each effort add up.']]
 function Nav({ page, setPage, authed, setAuthed }) { const links = [['dashboard','Dashboard',Home],['learn','Learn with Wendy',BookOpen],['practice','Practice with Bob',Heart],['games','Phonics Games',Gamepad2],['progress','Progress',Sparkles],['settings','Settings',Settings]]; return <><header><button className="brand" onClick={() => setPage('home')}><span>✦</span> LearnWithMe <small>3D AI Dyslexia Learning Companion</small></button><nav>{authed && links.map(([id,label,Icon]) => <button className={page === id ? 'active':''} key={id} onClick={() => setPage(id)}><Icon size={17}/>{label}</button>)}</nav><button className="text-button" onClick={() => authed ? setAuthed(false) : setPage('auth')}>{authed ? 'Log out' : 'Parent sign in'}</button></header></> }

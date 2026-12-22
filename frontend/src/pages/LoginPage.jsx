@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const API = import.meta.env.VITE_API_BASE_URL || 'https://dyslexialearn-api.onrender.com'
+const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 export default function LoginPage() {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState('')
   const login=async event=>{event.preventDefault();setError('');try{const response=await fetch(`${API}/api/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const data=await response.json();if(!response.ok)throw Error(data.detail||'Sign in failed.');localStorage.setItem('learnwithme_token',data.token);location.assign('/choose')}catch(e){setError(e.message)}}
